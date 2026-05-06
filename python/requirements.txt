@@ -1,0 +1,32 @@
+# Python sidecar dependencies for Lyric Memorizer.
+#
+# These are installed by scripts/setup-python.ps1 into a venv at
+# python/.venv. Pinned to versions verified working on Windows + Python 3.12.
+#
+# IMPORTANT: NumPy is pinned to <2 because aeneas 1.7.3's setup.py imports
+# numpy.distutils, which was removed in NumPy 2.0. demucs is fine with 1.26.
+#
+# torch is installed from PyTorch's CPU index by setup-python.ps1 (smaller
+# than the default CUDA build). It is NOT listed here so plain
+# `pip install -r requirements.txt` doesn't pull the GPU build.
+
+demucs==4.0.1
+numpy<2
+scipy>=1.11
+librosa>=0.10
+vosk>=0.3.45
+
+# faster-whisper for sung-lyric ASR (much better at singing than Vosk).
+# CTranslate2 is pulled in transitively. CPU-only by default; users with
+# CUDA can override compute type via the --compute flag.
+faster-whisper>=1.0.0
+
+# aeneas is installed from a patched source tarball by setup-python.ps1.
+# The patch swaps numpy.distutils.misc_util for numpy.get_include, and we
+# set AENEAS_WITH_CEW=False so it falls back to subprocess espeak-ng instead
+# of the C wrapper that needs espeak.lib.
+#   aeneas==1.7.3.0   <-- intentionally commented; use the setup script.
+
+# External system requirements (NOT installed via pip):
+#   * eSpeak NG     (winget install eSpeak-NG.eSpeak-NG)
+#   * ffmpeg        (must be on PATH)

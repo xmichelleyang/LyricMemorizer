@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "outDir": "dist-cli",
+    "rootDir": ".",
+    "resolveJsonModule": true,
+    "types": ["node"],
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "cli/**/*.ts",
+    "shared/**/*.ts",
+    "src/matching/Matcher.ts",
+    "src/matching/LineScheduler.ts",
+    "src/audio/VoskRecognizer.ts"
+  ]
+}

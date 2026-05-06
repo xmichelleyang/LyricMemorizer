@@ -1,0 +1,84 @@
+{
+  "name": "lyric-memorizer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Practice singing lyrics; mic listens and flags wrong words in real time.",
+  "main": "dist-electron/electron/main.js",
+  "bin": {
+    "lyric-cli": "dist-cli/cli/practice.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:electron": "npm run build:electron && electron .",
+    "build": "npm run build:renderer && npm run build:electron",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "cli": "npm run build:cli && node dist-cli/cli/practice.js",
+    "package": "npm run build && electron-builder",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "diagnose:latest": "tsx scripts/diagnoseLatestRecording.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.cli.json --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" \"electron/**/*.ts\" \"cli/**/*.ts\""
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vosk-browser": "^0.0.8",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3",
+    "eslint": "^8.57.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.1",
+    "vitest": "^1.6.0"
+  },
+  "build": {
+    "appId": "dev.local.lyricmemorizer",
+    "productName": "Lyric Memorizer",
+    "files": [
+      "dist-electron/**/*",
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "python",
+        "to": "python",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}

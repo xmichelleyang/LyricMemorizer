@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dist-electron/
+release/
+.python-venv/
+python/.venv/
+__pycache__/
+*.log
+.DS_Store
+
+# Local-only fixtures (copyrighted audio/lyrics)
+tests/fixtures/whisper-creep-3lines/
+
+# User vocal recordings saved at session end (PracticeView)
+recordings/
+
+
+# Stripped/instrumental audio kept locally
+songs/
+
